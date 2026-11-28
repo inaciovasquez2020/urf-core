@@ -19,9 +19,14 @@ Every such deck is identical; the attaining estimator is
   · [Merged PR #603](https://github.com/inaciovasquez2020/urf-core/pull/603)
 - The recorded theorem audit permits only `propext`, `Classical.choice`, and
   `Quot.sound`. No repository-wide axiom-clean claim is made.
-- [Mixed-cycle extension](research/certificates/mixed_cycle_minimax_20261127.md):
-  paper proof and bounded computation; Lean formalization OPEN. Novelty and
-  independent full formal-proof review remain OPEN for both results.
+- **LEAN_VERIFIED (isolated mixed-cycle global minimax certificate):**
+  [`URF.EntropyBridge.cyclePartition_mixed_radius_minimax_value`](research/certificates/mixed_cycle_short_ball_20261127/README.md)
+  · [Merged PR #619](https://github.com/inaciovasquez2020/urf-core/pull/619).
+  For N >= L >= 3, the error is `max(0, floor(N/max(L,2r+2))-1)*log(q)/2`.
+  The recorded compilation and 9-declaration axiom audit passed at proof revision
+  `30ec5c81deea4951741a48bfa11e291ed6cd810d`. Main-library integration,
+  pointwise deck-optimal formalization, transfer to arbitrary finite simple
+  2-regular graphs, novelty and independent full formal-proof review remain OPEN.
 
 ## What is the Unified Rigidity Framework (URF)?
 

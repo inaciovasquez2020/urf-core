@@ -1,6 +1,8 @@
 # Mixed-cycle neighborhood entropy: exact minimax extension
 
-Status: PROVED (paper argument); COMPUTATION_PASS within the recorded finite bounds; NOT_LEAN_VERIFIED for the extension. Novelty and independent full formal-proof review remain OPEN.
+Historical status (2026-11-27): PROVED (paper argument); COMPUTATION_PASS within the recorded finite bounds; NOT_LEAN_VERIFIED for the extension at that checkpoint. Novelty and independent full formal-proof review remain OPEN.
+
+Subsequent verification: the global family minimax formula is LEAN_VERIFIED by the [isolated Lean certificate](mixed_cycle_short_ball_20261127/README.md) merged in [PR #619](https://github.com/inaciovasquez2020/urf-core/pull/619). The pointwise deck formula, main-library integration and transfer to arbitrary finite simple 2-regular graphs are not asserted Lean-verified.
 
 The existing restricted Lean theorem, `URF.EntropyBridge.cyclePartition_radius_minimax_value`, is unchanged. See [source](../../lean/URF/Foundation/CyclePartitionRadiusMinimax.lean) and [certificate](radius_local_cycle_minimax/). At revision `297a633b164fd91dade9e2b47bda6056867e3f59`, its stored axiom audit reports only `propext`, `Classical.choice`, `Quot.sound`. No fresh Lean build is claimed here.
 
