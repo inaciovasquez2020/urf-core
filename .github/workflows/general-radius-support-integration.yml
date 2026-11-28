@@ -64,7 +64,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install . pytest -r requirements.txt
+          python3 -m pip install . pytest numpy -r requirements.txt
           python3 -m pytest -q 2>&1 | tee "$RUNNER_TEMP/radius-support/regression.log"
           python3 scripts/verify_checksums.py .
           python3 research/multiscale-information-recovery/audit.py | tee "$RUNNER_TEMP/radius-support/research.log"
