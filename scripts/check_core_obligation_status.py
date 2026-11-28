@@ -78,14 +78,23 @@ def main() -> int:
             print(f"missing: {s}")
         return 1
 
+    # Check the current Formal Status section, not the dated prototype label.
+    # Whitespace normalization permits Markdown line wrapping, not missing safeguards.
+    section = re.search(r"(?ms)^## Formal Status\s*\n(.*?)(?=^## |\Z)", readme_text)
+    if section is None:
+        print("missing README Formal Status section")
+        return 1
+    readme_status = " ".join(section.group(1).split())
     readme_required = [
-        "## Formal Status",
-        "Status: Axiomatic Core / Trusted-Base Prototype",
-        "`axiom` is a trusted assumption, not a proof.",
-        "`admit` is a proof hole.",
-        "Obligation inventory: `docs/status/OPEN_OBLIGATION_INVENTORY_2026_04_27.md`",
+        "Status: Mixed portfolio of audited mathematical theorems, conditional research modules, infrastructure, and legacy axiomatic prototypes.",
+        "A successful build means the checked target compiles; it does not establish that every declaration is free from unresolved assumptions or proof holes.",
+        "A current repository-wide source and dependency audit remains OPEN; the historical inventory does not establish today's counts.",
+        "LEAN_VERIFIED applies only to a stated theorem and audited dependencies.",
+        "A project-defined `axiom` is an assumption, not a proof. Results relying on such axioms are conditional on those assumptions.",
+        "`admit`, `sorry`, or `sorryAx` dependencies are unresolved proof holes, not evidence of a Lean-verified proof.",
+        "Historical inventory: `docs/status/OPEN_OBLIGATION_INVENTORY_2026_04_27.md`.",
     ]
-    readme_missing = [s for s in readme_required if s not in readme_text]
+    readme_missing = [s for s in readme_required if s not in readme_status]
     if readme_missing:
         print("README formal-status block check failed")
         for s in readme_missing:
