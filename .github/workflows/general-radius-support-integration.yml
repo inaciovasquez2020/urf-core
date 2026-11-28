@@ -1,0 +1,77 @@
+name: General radius-support integration
+on:
+  pull_request:
+    paths:
+      - 'lean/**'
+      - 'research/certificates/general_radius_support/**'
+      - 'research/multiscale-information-recovery/**'
+      - '.github/workflows/general-radius-support-integration.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+      - 'lakefile.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  radius-support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - name: Build and audit all 54 declarations through URF
+        shell: bash
+        run: |
+          set -euo pipefail
+          cert=research/certificates/general_radius_support
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(head -n 1 lean-toolchain)" = 'leanprover/lean4:v4.27.0'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'a3a10db0e9d66acbebf76c5e6a135066525ac900'
+          (cd "$cert" && sha256sum -c SHA256.txt)
+          mkdir -p "$RUNNER_TEMP/radius-support"
+          git rev-parse HEAD | tee "$RUNNER_TEMP/radius-support/head.txt"
+          sha256sum lean/URF/Foundation/GeneralRadius*.lean > "$RUNNER_TEMP/radius-support/source.sha256"
+          lake build URF 2>&1 | tee "$RUNNER_TEMP/radius-support/build.log"
+          python3 - "$cert/expected-axioms.txt" "$RUNNER_TEMP/radius-support/Audit.lean" <<'PY'
+          import sys
+          from pathlib import Path
+          names = Path(sys.argv[1]).read_text().split()
+          assert len(names) == len(set(names)) == 54
+          Path(sys.argv[2]).write_text("import URF\n" + "".join("#print axioms URF.EntropyBridge.Multiscale." + n + "\n" for n in names))
+          PY
+          lake env lean "$RUNNER_TEMP/radius-support/Audit.lean" 2>&1 | tee "$RUNNER_TEMP/radius-support/axioms.log"
+          python3 - "$cert/expected-axioms.txt" "$RUNNER_TEMP/radius-support/axioms.log" <<'PY'
+          import sys, re
+          from pathlib import Path
+          names = Path(sys.argv[1]).read_text().split()
+          log = Path(sys.argv[2]).read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for n in names:
+              full = "URF.EntropyBridge.Multiscale." + n
+              m = re.search(r"'" + re.escape(full) + r"' depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  assert {a.strip() for a in m.group(1).split(",") if a.strip()} <= allowed, (full, m.group(1))
+              else:
+                  assert "'" + full + "' does not depend on any axioms" in log, full
+          print("RADIUS_SUPPORT_AXIOM_AUDIT := 54_OF_54_PASS")
+          PY
+      - name: Full regression and bounded exact research replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install . pytest numpy -r requirements.txt
+          python3 -m pytest -q 2>&1 | tee "$RUNNER_TEMP/radius-support/regression.log"
+          python3 scripts/verify_checksums.py .
+          python3 research/multiscale-information-recovery/audit.py | tee "$RUNNER_TEMP/radius-support/research.log"
+          grep -Fx 'INSTANCES 32 ADDITIONS 203942 SUCCESSFUL 1250 PASS' "$RUNNER_TEMP/radius-support/research.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: general-radius-support-receipts
+          path: ${{ runner.temp }}/radius-support/
+          if-no-files-found: warn
