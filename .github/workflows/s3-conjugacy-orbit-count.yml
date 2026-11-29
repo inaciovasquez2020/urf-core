@@ -1,0 +1,53 @@
+name: S3 simultaneous conjugacy orbit count
+on:
+  pull_request:
+    paths:
+      - lean/URF/Foundation/HolonomyOrbitCount.lean
+      - .github/workflows/s3-conjugacy-orbit-count.yml
+permissions:
+  contents: read
+jobs:
+  s3-orbit-count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Compile and audit the all-k statement
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.27.0
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = a3a10db0e9d66acbebf76c5e6a135066525ac900
+          src=lean/URF/Foundation/HolonomyOrbitCount.lean
+          lake env lean "$src" 2>&1 | tee "$RUNNER_TEMP/s3-holonomy.log"
+          python3 - "$src" "$RUNNER_TEMP/s3-holonomy.log" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source, log = (Path(p).read_text() for p in sys.argv[1:])
+          expected={f"URF.Holonomy.{n}" for n in (
+              "fixedTuple_card", "s3Elements_bijective", "s3FixedPoints_table",
+              "s3SimultaneousConjugation_orbit_count",
+          )}
+          assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", source)
+          assert not re.search(r"sorryAx|(?:warning|error):", log)
+          rows=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log)
+          assert len(rows)==len(expected) and {name for name,_ in rows}==expected
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all({a.strip() for a in ax.split(",") if a.strip()}<=allowed for _,ax in rows)
+          print("S3_ORBIT_COUNT_AXIOM_AUDIT := PASS_4_OF_4")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s3-conjugacy-orbit-receipt
+          path: ${{ runner.temp }}/s3-holonomy.log
