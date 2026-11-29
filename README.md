@@ -28,6 +28,10 @@ Every such deck is identical; the attaining estimator is
   pointwise deck-optimal formalization, transfer to arbitrary finite simple
   2-regular graphs, novelty and independent full formal-proof review remain OPEN.
 
+## Finite holonomy — simultaneous conjugacy
+
+For each natural k, the number of orbits of k-tuples of S3 under one simultaneous conjugation is (6^k + 3·2^k + 2·3^k)/6. The Lean certificate applies Burnside's lemma to the tuple action on permutations of Fin 3 and checks the six conjugator fixed-point counts. Signature-specific fiber entropy and any geometric interpretation require separate results. [Lean source](lean/URF/Foundation/HolonomyOrbitCount.lean)
+
 ## General radius-support equivalence — 2026-11-29 UTC
 
 **LEAN_VERIFIED — merged [PR #621](https://github.com/inaciovasquez2020/urf-core/pull/621).** For finite simple graphs on a finite linearly ordered vertex type, over an arbitrary coefficient field and for any natural radius r, the span of circulations supported in induced closed radius-r balls equals the span of circulations supported on at most 2r+1 edges: `R_r = S_(2r+1)`. This is equality of generated subspaces, not a claim that every individual circulation in the span has at most 2r+1 support edges.
