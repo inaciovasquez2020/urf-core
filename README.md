@@ -28,6 +28,16 @@ Every such deck is identical; the attaining estimator is
   pointwise deck-optimal formalization, transfer to arbitrary finite simple
   2-regular graphs, novelty and independent full formal-proof review remain OPEN.
 
+## General radius-support equivalence — 2026-11-29 UTC
+
+**LEAN_VERIFIED — merged [PR #621](https://github.com/inaciovasquez2020/urf-core/pull/621).** For finite simple graphs on a finite linearly ordered vertex type, over an arbitrary coefficient field and for any natural radius r, the span of circulations supported in induced closed radius-r balls equals the span of circulations supported on at most 2r+1 edges: `R_r = S_(2r+1)`. This is equality of generated subspaces, not a claim that every individual circulation in the span has at most 2r+1 support edges.
+
+- [Theorem source](https://github.com/inaciovasquez2020/urf-core/blob/2df13a2432c034be02770c88b7a856a9b66b0809/lean/URF/Foundation/GeneralRadiusEquivalence.lean): `URF.EntropyBridge.Multiscale.radiusCycles_eq_boundedSupportCycleSpace`.
+- [Historical Mac receipt and scope](research/certificates/general_radius_support/VERIFICATION.md) records 54 axiom audits and 451 regression tests; permitted target axioms are `propext`, `Classical.choice`, `Quot.sound`.
+- [Dedicated integration CI](https://github.com/inaciovasquez2020/urf-core/actions/runs/46200656226/job/141151868759) passed at candidate `75c737581f5e7c119a78ecb7b1aa4d133d223423`; all 19 exact-head checks passed. Merge commit `2df13a2432c034be02770c88b7a856a9b66b0809`.
+
+The complexity results in the multiscale research manuscript remain paper-level arguments, with bounded computation distinguished from proof. Independent scholarly review, novelty and unrestricted URF closure remain OPEN. This is not a P vs NP result.
+
 ## What is the Unified Rigidity Framework (URF)?
 
 The **Unified Rigidity Framework (URF)** is a verification-oriented mathematical
