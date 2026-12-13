@@ -20,7 +20,7 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-      - name: Compile and audit the all-k statement
+      - name: Compile and audit orbit count and reconstruction
         shell: bash
         run: |
           set -euo pipefail
@@ -38,13 +38,18 @@ jobs:
               "fixedTuple_card", "s3Elements_bijective", "s3FixedPoints_table",
               "s3SimultaneousConjugation_orbit_count",
           )}
+          expected |= {f"URF.Holonomy.Reconstruction.{n}" for n in (
+              "trans_index", "trans_transporters", "cycle_index", "cycle_anchor",
+              "only_identity", "three_local_to_global", "triple_index",
+              "triple_complete", "s3_word_length_three_complete",
+          )}
           assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", source)
           assert not re.search(r"sorryAx|(?:warning|error):", log)
           rows=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log)
           assert len(rows)==len(expected) and {name for name,_ in rows}==expected
           allowed={"propext","Classical.choice","Quot.sound"}
           assert all({a.strip() for a in ax.split(",") if a.strip()}<=allowed for _,ax in rows)
-          print("S3_ORBIT_COUNT_AXIOM_AUDIT := PASS_4_OF_4")
+          print("S3_HOLONOMY_AXIOM_AUDIT := PASS_13_OF_13")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
