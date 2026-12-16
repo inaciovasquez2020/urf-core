@@ -1,0 +1,74 @@
+RESULT := done
+TARGET := Exact endpoint-selection DP for H1 of edge-augmented flag complexes with a supplied nice tree decomposition
+REPOSITORY := inaciovasquez2020/urf-core, PR #597
+INITIAL_DIRTY := clean
+BRANCH := research/multiscale-recovery-complexity-20261120
+HEAD := 8e3857350353e43f3e1f93122e5269148c9f1d05
+ORIGIN := https://github.com/inaciovasquez2020/urf-core.git
+EXECUTION_DATE_UTC := 2026-12-16
+RUNTIME := Python 3.12.16, Darwin arm64
+REPLAY_DIRECTORY := research/multiscale-information-recovery
+REPLAY := python3.12 -B run_homological_audit.py python3.12 -B verify_homological_completion.py
+EXIT_STATUS := 0
+CPU_LIMIT := 30s soft, 31s hard
+WALL_LIMIT := 45s
+RSS_LIMIT := 512 MiB sampled every 50 ms on Darwin plus final OS-reported peak
+DP_ORACLE_COMPARISONS := 678
+ORACLE_AUGMENTATIONS := 2397
+DIRECT_TRANSITION_CHECKS := 36
+FAILURES := 0
+RESOURCE_EXHAUSTION := none in the integrated audit
+LEAN_AND_FULL_REPOSITORY_REGRESSION := NOT_RUN
+EXECUTABLE_INPUT := Original graph, prime coefficient order, budget, supplied valid nice tree decomposition
+
+INTEGRATED AUDIT OUTPUT
+F2 transition_checks=12 PASS
+F2 named {'queries': 9, 'oracle_augmentations': 265, 'yes': 6, 'no': 3} PASS
+F2 field-sensitive {'queries': 1, 'oracle_augmentations': 1, 'no': 1} PASS
+F2 all small graphs path {'queries': 152, 'oracle_augmentations': 357, 'yes': 149, 'no': 3} PASS
+F2 all small graphs join {'queries': 64, 'oracle_augmentations': 176, 'yes': 63, 'no': 1} PASS
+F3 transition_checks=12 PASS
+F3 named {'queries': 9, 'oracle_augmentations': 265, 'yes': 6, 'no': 3} PASS
+F3 field-sensitive {'queries': 1, 'oracle_augmentations': 1, 'yes': 1} PASS
+F3 all small graphs path {'queries': 152, 'oracle_augmentations': 357, 'yes': 149, 'no': 3} PASS
+F3 all small graphs join {'queries': 64, 'oracle_augmentations': 176, 'yes': 63, 'no': 1} PASS
+F5 transition_checks=12 PASS
+F5 named {'queries': 9, 'oracle_augmentations': 265, 'yes': 6, 'no': 3} PASS
+F5 field-sensitive {'queries': 1, 'oracle_augmentations': 1, 'yes': 1} PASS
+F5 all small graphs path {'queries': 152, 'oracle_augmentations': 357, 'yes': 149, 'no': 3} PASS
+F5 all small graphs join {'queries': 64, 'oracle_augmentations': 176, 'yes': 63, 'no': 1} PASS
+GUARD PASS worker_exit=0 wall_seconds=28.622/45 cpu_seconds=28.501/30 rss_mib=176.52/512 memory_guard=sampled_RSS+peak_rusage
+
+GUARD SMOKE OUTPUT
+success: guard_exit=0 worker PASS
+GUARD PASS worker_exit=0 wall_seconds=0.063/45 cpu_seconds=0.022/30 rss_mib=11.77/512 memory_guard=sampled_RSS+peak_rusage
+failure: guard_exit=1 FAIL worker_exit=7 wall_seconds=0.064/45 cpu_seconds=0.023/30 rss_mib=11.73/512 memory_guard=sampled_RSS+peak_rusage
+wall: guard_exit=2 INCOMPLETE wall-clock limit worker_exit=-9 wall_seconds=0.153/0.15 cpu_seconds=0.022/30 rss_mib=11.78/512 memory_guard=sampled_RSS+peak_rusage
+CPU: guard_exit=2 INCOMPLETE CPU limit worker_exit=-24 wall_seconds=1.040/45 cpu_seconds=1.009/1 rss_mib=11.77/512 memory_guard=sampled_RSS+peak_rusage
+memory: guard_exit=2 INCOMPLETE RSS limit worker_exit=-9 wall_seconds=0.068/45 cpu_seconds=0.034/30 rss_mib=91.83/32 memory_guard=sampled_RSS+peak_rusage
+
+PINNED BASELINE CERTIFICATES
+RECEIPT.txt: OK
+axioms.log: OK
+expected-axioms.txt: OK
+final-regression.log: OK
+VERIFICATION.md: OK
+VERIFICATION.md: OK
+ImportedAudit.lean.txt: OK
+ImportedAudit.log: OK
+full-build.log: OK
+100644 blob 1d6e258673bbe32bebe190c1a6425d3cdd5aa4de	research/multiscale-information-recovery/audit.py
+e89d6bde52cfb872638069dc22658e96d8e70897a6071bea3b76f8d3807ebd61  research/multiscale-information-recovery/audit.py
+
+DELIVERABLE SHA-256
+712d967e5b38edf6a438cdd32435e393bd8d75c14f43de313a846f068421eb5a  research/multiscale-information-recovery/homological_completion.py
+68e95d48849366ff93f867b1e1673da5a2e30366a8912a9372c86e6966c18865  research/multiscale-information-recovery/verify_homological_completion.py
+d9289e6592ceda426753aa4379b265ce5e51f6d87038119926197e772d243ab3  research/multiscale-information-recovery/run_homological_audit.py
+9e2cbbc9cd89ad3204bf37a28e5a15fd79d23e84c2566b045f96001c9f6cee06  research/multiscale-information-recovery/HOMOLOGICAL_COMPLETION.md
+
+FINAL git status --short
+?? research/multiscale-information-recovery/HOMOLOGICAL_COMPLETION.md
+?? research/multiscale-information-recovery/HOMOLOGICAL_COMPLETION_RECEIPT.txt
+?? research/multiscale-information-recovery/homological_completion.py
+?? research/multiscale-information-recovery/run_homological_audit.py
+?? research/multiscale-information-recovery/verify_homological_completion.py
