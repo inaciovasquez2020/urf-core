@@ -1,5 +1,16 @@
 # URF Core — Formal Mathematics and Verification Infrastructure
 
+## Scoped Lean verification — 17 December 2026
+
+**LEAN_VERIFIED (4 new theorem declarations, scoped certificate).** A reachable deterministic adaptive linear-measurement transcript has exactly the fiber of the fixed linear observation determined by its query history. For uniform finite input and positive observed mass, residual conditional entropy equals log(cardinality of the observation kernel), or its finite-field dimension times log(field cardinality).
+
+- [Exact audited Lean source](https://github.com/inaciovasquez2020/urf-core/blob/03990e6db9d0a5a37f7fa3703e4d99c96905ea63/lean/URF/Foundation/AdaptiveTranscriptEntropy.lean) · [GitHub Actions compiler and axiom receipt](https://github.com/inaciovasquez2020/urf-core/actions/runs/50026554624) · [Merged PR #627](https://github.com/inaciovasquez2020/urf-core/pull/627).
+- Verified proof revision: `03990e6db9d0a5a37f7fa3703e4d99c96905ea63`; merge commit: `5b5e2861a916ec05d94a093b349a5ec38578aa9b`. The merged tree matches the audited proof tree.
+- 4/4 new declarations audited. Permitted axioms only: `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`. Verification ran in GitHub CI, not a fresh Mac replay.
+- Audited declarations (namespace `URF.EntropyBridge`): `adaptive_transcript_eq_iff`, `adaptive_transcript_fiber_eq`, `adaptive_uniform_fiber_entropy`, `adaptive_uniform_fiber_entropy_finrank`.
+
+**Boundary:** Only the stated deterministic linear-query and uniform-input model is covered. No unrestricted adaptivity advantage/disadvantage theorem, arbitrary clique insertion or global graph homology closure is asserted. Independent novelty and peer review are not established. This scoped result does not promote the repository-wide claim status.
+
 ## Featured Lean theorem: exact local entropy recovery
 
 For disjoint unions of simple cycles with N vertices, minimum cycle length L,
