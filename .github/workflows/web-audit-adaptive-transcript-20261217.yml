@@ -1,0 +1,70 @@
+name: Web audit adaptive transcript scoped Lean certificate
+
+on:
+  push:
+    branches: [research/lean-adaptive-transcript-20261217]
+    paths:
+      - 'lean/URF/Foundation/AdaptiveTranscriptEntropy.lean'
+      - '.github/workflows/web-audit-adaptive-transcript-20261217.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  scoped-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: "URF.Foundation.AdaptiveTranscriptEntropy"
+          use-github-cache: true
+      - name: Audit exact theorem declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(head -n 1 lean-toolchain)" = 'leanprover/lean4:v4.27.0'
+          test "$(git hash-object lake-manifest.json)" = b02c07b713c7448aafd13c67fcda22dbbd155ce5
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = a3a10db0e9d66acbebf76c5e6a135066525ac900
+          test "$(git hash-object lean/URF/Foundation/SharpCliqueEntropy.lean)" = 7ef78cafc5927245e3e854a53cd32d5378ca87e3
+          audit="$RUNNER_TEMP/AdaptiveTranscriptEntropyAudit.lean"
+          report="$RUNNER_TEMP/web-audit-adaptive-transcript-axioms.txt"
+          printf '%s\n' \
+            'import URF.Foundation.AdaptiveTranscriptEntropy' \
+            '#print axioms URF.EntropyBridge.adaptive_transcript_eq_iff' \
+            '#print axioms URF.EntropyBridge.adaptive_transcript_fiber_eq' \
+            '#print axioms URF.EntropyBridge.adaptive_uniform_fiber_entropy' \
+            '#print axioms URF.EntropyBridge.adaptive_uniform_fiber_entropy_finrank' > "$audit"
+          lake env lean "$audit" 2>&1 | tee "$report"
+          python3 - "$report" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          report = Path(sys.argv[1]).read_text(encoding="utf-8")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for short in ("adaptive_transcript_eq_iff", "adaptive_transcript_fiber_eq",
+                        "adaptive_uniform_fiber_entropy", "adaptive_uniform_fiber_entropy_finrank"):
+              name = "URF.EntropyBridge." + short
+              pattern = re.escape(f"'{name}' ") + r"(does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              matches = list(re.finditer(pattern, report))
+              assert len(matches) == 1, f"missing or ambiguous audit: {name}"
+              found = matches[0]
+              axioms = set() if found.group(2) is None else {x.strip() for x in found.group(2).split(",") if x.strip()}
+              assert axioms <= allowed, f"unapproved axioms: {name}: {axioms - allowed}"
+              print(name, "AXIOM_AUDIT_PASS", sorted(axioms))
+          PY
+          {
+            git rev-parse HEAD
+            lake env lean --version
+            sha256sum lean/URF/Foundation/AdaptiveTranscriptEntropy.lean
+          } > "$RUNNER_TEMP/web-audit-adaptive-transcript-receipt.txt"
+      - name: Preserve scoped verification receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-audit-adaptive-transcript-receipts
+          path: |
+            ${{ runner.temp }}/web-audit-adaptive-transcript-axioms.txt
+            ${{ runner.temp }}/web-audit-adaptive-transcript-receipt.txt
