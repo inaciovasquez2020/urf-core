@@ -75,6 +75,7 @@ theorem adaptive_uniform_fiber_entropy
       conditionalMass p.mass f (f x) := by
     funext y
     simp only [conditionalMass, hf y, hm]
+    by_cases heq : f y = f x <;> simp [heq]
   change finiteEntropy (conditionalMass p.mass hist (hist x)) = _
   rw [hd]
   exact uniform_fiber_entropy_exact_candidate f (f x) x rfl (hm ▸ hpos)
