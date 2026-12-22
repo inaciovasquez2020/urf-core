@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 namespace URFRecovery
 
+section RankDefect
+
 variable {K V : Type*}
 variable [Field K] [AddCommGroup V] [Module K V]
 variable [FiniteDimensional K V]
@@ -21,9 +23,9 @@ theorem rank_defect_identity
 
 #print axioms rank_defect_identity
 
-end URFRecovery
+end RankDefect
 
-namespace URFRecovery
+section RankSubmodularity
 
 variable {K V : Type*}
 variable [Field K] [AddCommGroup V] [Module K V]
@@ -44,9 +46,9 @@ theorem rank_submodular_iff
 
 #print axioms rank_submodular_iff
 
-end URFRecovery
+end RankSubmodularity
 
-namespace URFRecovery
+section QuotientDimension
 
 variable {K V : Type*}
 variable [Field K] [AddCommGroup V] [Module K V]
@@ -61,9 +63,9 @@ theorem quotient_dimension_difference
 
 #print axioms quotient_dimension_difference
 
-end URFRecovery
+end QuotientDimension
 
-namespace URFRecovery
+section NestedQuotient
 
 variable {K V : Type*}
 variable [Field K] [AddCommGroup V] [Module K V]
@@ -108,9 +110,9 @@ theorem quotient_submodular_iff
 #print axioms nested_quotient_dimension
 #print axioms quotient_submodular_iff
 
-end URFRecovery
+end NestedQuotient
 
-namespace URFRecovery
+section RecoveryFamily
 
 variable {K V E : Type*}
 variable [Field K] [AddCommGroup V] [Module K V]
@@ -199,5 +201,7 @@ theorem union_preserving_recovery_submodular
 #print axioms recovery_pair_submodular_iff
 #print axioms recovery_submodular_iff
 #print axioms union_preserving_recovery_submodular
+
+end RecoveryFamily
 
 end URFRecovery
