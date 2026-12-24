@@ -63,3 +63,4 @@ import URF.Frontier.MetricCandidateCompatibilityWithScalingLimitObligation
 import URF.Foundation.SharpCliqueEntropy
 import URF.Foundation.CyclePartitionRadiusMinimax
 import URF.Foundation.GeneralRadiusEquivalence
+import URF.Spiderweb
