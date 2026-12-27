@@ -19,3 +19,4 @@ import URF.Spiderweb.GlobalBridge
 import URF.Spiderweb.AlternativeNetwork
 import URF.Spiderweb.GlobalEquivalence
 import URF.Spiderweb.FinalRank
+import URF.Spiderweb.Stability
